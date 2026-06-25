@@ -48,8 +48,9 @@ def _merge_dict(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any
 
 
 class ConfigResolver:
-    def __init__(self, config_root: Path):
+    def __init__(self, config_root: Path, default_voice_id: str = ""):
         self.config_root = config_root
+        self.default_voice_id = default_voice_id
 
     def _resolve_brand_path(self, brand_id: str) -> Path:
         direct = self.config_root / f"{brand_id}.json"
@@ -85,10 +86,17 @@ class ConfigResolver:
         if pause is None:
             pause = float(options.get("segmentPauseSeconds", 0.4))
 
-        voice_id = default_person.get("voice")
+        # Voice id is configured globally via ELEVENLABS_VOICE_ID (.env). A brand may
+        # still override it per-brand by setting people.default.voice.
+        brand_voice = default_person.get("voice")
+        if isinstance(brand_voice, str) and brand_voice:
+            voice_id = brand_voice
+        else:
+            voice_id = self.default_voice_id
         if not isinstance(voice_id, str) or not voice_id:
             raise ConfigResolverError(
-                f"Brand '{manifest.brandId}' must define people.default.voice"
+                "No voice configured: set ELEVENLABS_VOICE_ID in .env "
+                f"or define people.default.voice for brand '{manifest.brandId}'"
             )
 
         voice_settings: dict[str, Any] = {}

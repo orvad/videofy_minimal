@@ -16,7 +16,6 @@
   },
   "people": {
     "default": {
-      "voice": "h9K1sOblwDPp0OVDDPUJ",
       "model_id": "eleven_turbo_v2_5",
       "stability": 0.5,
       "similarity_boost": 0.8,

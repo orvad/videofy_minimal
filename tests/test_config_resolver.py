@@ -43,3 +43,50 @@ def test_brand_must_define_voice_and_model(tmp_path: Path):
 
     with pytest.raises(ConfigResolverError, match="people.default.model_id"):
         resolver.resolve(manifest)
+
+
+def test_voice_falls_back_to_env_default_when_brand_omits_it(tmp_path: Path):
+    config_root = tmp_path / "brands"
+    config_root.mkdir(parents=True, exist_ok=True)
+    (config_root / "default.json").write_text(
+        '{"people":{"default":{"model_id":"eleven_turbo_v2_5"}}}',
+        encoding="utf-8",
+    )
+
+    resolver = ConfigResolver(config_root, default_voice_id="env-voice")
+    manifest = GenerationManifest(projectId="demo")
+
+    resolved = resolver.resolve(manifest)
+
+    assert resolved.voice_id == "env-voice"
+
+
+def test_brand_voice_overrides_env_default(tmp_path: Path):
+    config_root = tmp_path / "brands"
+    config_root.mkdir(parents=True, exist_ok=True)
+    (config_root / "default.json").write_text(
+        '{"people":{"default":{"voice":"brand-voice","model_id":"eleven_turbo_v2_5"}}}',
+        encoding="utf-8",
+    )
+
+    resolver = ConfigResolver(config_root, default_voice_id="env-voice")
+    manifest = GenerationManifest(projectId="demo")
+
+    resolved = resolver.resolve(manifest)
+
+    assert resolved.voice_id == "brand-voice"
+
+
+def test_no_voice_anywhere_raises_with_actionable_message(tmp_path: Path):
+    config_root = tmp_path / "brands"
+    config_root.mkdir(parents=True, exist_ok=True)
+    (config_root / "default.json").write_text(
+        '{"people":{"default":{"model_id":"eleven_turbo_v2_5"}}}',
+        encoding="utf-8",
+    )
+
+    resolver = ConfigResolver(config_root)
+    manifest = GenerationManifest(projectId="demo")
+
+    with pytest.raises(ConfigResolverError, match="ELEVENLABS_VOICE_ID"):
+        resolver.resolve(manifest)

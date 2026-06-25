@@ -1,0 +1,30 @@
+{
+  "id": "tvmidtvest",
+  "title": "TV MIDTVEST",
+  "order": 15,
+  "description": "Import article text, images and video from a tvmidtvest.dk URL.",
+  "script": "fetcher.py",
+  "fields": [
+    {
+      "name": "url",
+      "label": "Artikel-URL",
+      "required": true,
+      "placeholder": "https://www.tvmidtvest.dk/thisted/..."
+    },
+    {
+      "name": "project_id",
+      "label": "Project ID (optional)",
+      "required": false,
+      "placeholder": "tvmv-custom-project"
+    }
+  ],
+  "args": [
+    "{url}"
+  ],
+  "optionalFlags": [
+    {
+      "field": "project_id",
+      "flag": "--project-id"
+    }
+  ]
+}

@@ -52,7 +52,8 @@ def _map_elevenlabs_error(exc: Exception, voice_id: str) -> TtsError | None:
     if code == "voice_not_found" or status == 404:
         return TtsError(
             f"ElevenLabs-stemmen '{voice_id}' findes ikke i kontoen for den angivne API-nøgle. "
-            "Tjek ELEVENLABS_VOICE_ID i .env, og at ELEVENLABS_API_KEY hører til den rigtige konto.",
+            "Tjek people.default.voice i brand-konfigurationen (brands/<brand>.json), "
+            "og at ELEVENLABS_API_KEY hører til den rigtige konto.",
             status_code=400,
         )
     if status in (401, 403):

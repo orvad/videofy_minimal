@@ -23,7 +23,6 @@ class Settings(BaseSettings):
     openai_model: str = "gpt-4o-mini"
 
     elevenlabs_api_key: str = ""
-    elevenlabs_voice_id: str = ""
 
     ffmpeg_bin: str = "ffmpeg"
     ffprobe_bin: str = "ffprobe"

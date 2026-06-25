@@ -24,10 +24,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
 
     store = ProjectStore(settings.projects_root_abs)
-    resolver = ConfigResolver(
-        settings.config_root_abs,
-        default_voice_id=settings.elevenlabs_voice_id,
-    )
+    resolver = ConfigResolver(settings.config_root_abs)
     llm = LLMService(api_key=settings.openai_api_key, model=settings.openai_model)
     tts = ElevenLabsService(
         api_key=settings.elevenlabs_api_key,

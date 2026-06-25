@@ -89,7 +89,7 @@ def test_voice_not_found_maps_to_readable_400():
     assert isinstance(mapped, TtsError)
     assert mapped.status_code == 400
     assert "missing-voice" in str(mapped)
-    assert "ELEVENLABS_VOICE_ID" in str(mapped)
+    assert "people.default.voice" in str(mapped)
 
 
 def test_invalid_key_maps_to_400():

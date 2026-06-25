@@ -35,7 +35,7 @@ export default function Main({ children }: { children: ReactNode }) {
           lang="en"
           style={{ height: "100%" }}
         >
-          <body style={{ height: "100%", margin: 0 }}>
+          <body style={{ height: "100%", margin: 0 }} suppressHydrationWarning>
             <Layout style={{ minHeight: "100vh" }}>
               <App message={{ duration: 10 }}>{children}</App>
             </Layout>

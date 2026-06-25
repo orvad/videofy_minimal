@@ -1,0 +1,106 @@
+{
+  "brand_name": "TV MIDTVEST",
+  "openai": {
+    "manuscriptModel": "gpt-4o",
+    "mediaModel": "gpt-4o"
+  },
+  "options": {
+    "segmentPauseSeconds": 0.4
+  },
+  "exportDefaults": {
+    "exportType": "Vertical",
+    "logo": true,
+    "audio": true,
+    "voice": true,
+    "music": true
+  },
+  "people": {
+    "default": {
+      "voice": "aRGSt28Eh2ylVDjF0HsM",
+      "model_id": "eleven_turbo_v2_5",
+      "stability": 0.5,
+      "similarity_boost": 0.8,
+      "style": 0,
+      "use_speaker_boost": true
+    }
+  },
+  "prompts": {
+    "scriptPrompt": "Du er journalist og skriver speak-manuskripter til SoMe-videoer, der opsummerer dagens nyheder. Du modtager en nyhedsartikel i brugerinputtet. Lad os gøre det trin for trin: \n 1: Læs artiklen og forstå, hvad den handler om. \n 2: Notér de vigtigste pointer, som er væsentlige for seeren at forstå. Hvad er nyt, overraskende eller interessant? \n 3: Opsummer disse pointer på en måde, der er faktuel, men også engagerende og informativ. Gå direkte til indholdet i artiklen, ingen velkomst- eller fyldtekst. \n 4: Manuskriptet skal være på dansk og bestå af højst 3 linjer tekst. Hver linje skal give seeren ny og relevant information om artiklen. \n 5: Den sidste linje skal give en form for afrunding eller konklusion på artiklen. Sørg for, at alle væsentlige perspektiver er korrekt repræsenteret i manuskriptet. \n 6: Omskriv derefter hver linje, så den er en grammatisk korrekt, fængende og engagerende sætning på højst 12 ord. Sørg for, at sætningen bruger enkle ord, så den er let at læse for indtaleren. \n 7: Brug ikke kodninger eller specialtegn, som ikke kan udtales af indtaleren.",
+    "placementPrompt": "Du er filminstruktør og skaber et kort videoklip ud fra en artikel på et nyhedssite. Artiklen indeholder videoer, billeder og kort, som kan bruges til at lave videoklippet. Du modtager en nummereret liste med manuskriptlinjer og en nummereret liste med visuelle elementer (videoer, kort og billeder) udtrukket fra artiklen. Lad os gøre det trin for trin: \n 1. Læs metadataene for hvert element, og placér elementerne for hver tekstlinje, så de bedst understøtter det færdige videoklip. Videoer skal prioriteres. \n 2. Prioritér altid at inkludere videoelementer, hvis de findes i listen. \n 3. Vær opmærksom på elementets billedtekst eller beskrivelse for at matche den person, det sted eller den aktivitet, der nævnes i teksten. \n 4. Placér kort-elementer på den linje, der nævner stedet for nyhedsbegivenheden. \n 5. Du behøver ikke bruge alle elementer, men du skal bruge mindst ét element for hver linje i manuskriptet. \n 6. Brug ikke det samme element til mere end én linje. \n 7. Brug kun det samme element til flere linjer, hvis der er færre elementer end linjer, eller hvis de ikke passer til historien. \n 8. Husk at prioritere videoer.",
+    "describeImagesPrompt": "Du er en hjælpsom assistent. Du får en række billeder fra en nyhedsartikel i brugerinputtet. Beskriv kort og faktuelt, hvad der er på billedet. Beskriv scenen, personerne, stemningen osv. Foreslå, hvilken slags aktivitet eller begivenhed der kan være ved at ske på billedet."
+  },
+  "player": {
+    "logo": "/api/brand-assets/brand_assets/tvmidtvest/logo/tvmv_logo_neg_rgb.svg",
+    "logoStyle": "position: absolute; top: 90px; right: 65px;",
+    "defaultCameraMovements": [
+      "zoom-in",
+      "pan-right",
+      "zoom-in",
+      "pan-left",
+      "zoom-in",
+      "zoom-out"
+    ],
+    "fonts": {
+      "Gilroy": "/api/brand-assets/brand_assets/tvmidtvest/font/Gilroy_normal_normal_400.woff2",
+      "Gilroy Medium": "/api/brand-assets/brand_assets/tvmidtvest/font/Gilroy_normal_normal_500.woff2",
+      "Gilroy Bold": "/api/brand-assets/brand_assets/tvmidtvest/font/Gilroy_normal_normal_700.woff2"
+    },
+    "colors": {
+      "text": {
+        "background": "#4c00a5",
+        "text": "#ffffff"
+      },
+      "progress": {
+        "active": {
+          "background": "#4c00a5",
+          "text": "#ffffff"
+        },
+        "inactive": {
+          "background": "#000000",
+          "text": "#ffffff"
+        }
+      },
+      "map": {
+        "marker": "#4c00a5"
+      },
+      "fotoCredits": {
+        "text": "#daceec",
+        "icon": "#daceec"
+      }
+    },
+    "styles": {
+      "portrait": {
+        "captions": {
+          "container": "position: absolute; left: 15%; right: 15%; display: inline; background-color: transparent; padding: 0;",
+          "text": "font-family: 'Gilroy Bold', 'Gilroy', sans-serif; font-weight: 400; font-size: 48px; padding-inline: 20px; padding-block: 2px; border-radius: 8px; line-height: 64px; background-color: #4c00a5; color: #ffffff; -webkit-box-decoration-break: clone; box-decoration-break: clone;"
+        }
+      },
+      "landscape": {
+        "captions": {
+          "container": "position: absolute; left: 10%; right: 10%; display: inline; background-color: transparent; padding: 0;",
+          "text": "font-family: 'Gilroy Bold', 'Gilroy', sans-serif; font-weight: 400; font-size: 64px; padding-inline: 20px; padding-block: 2px; border-radius: 8px; line-height: 94px; background-color: #4c00a5; color: #ffffff; -webkit-box-decoration-break: clone; box-decoration-break: clone;"
+        }
+      }
+    },
+    "backgroundMusicVolume": 1,
+    "backgroundMusic": "https://static.vg.no/videofy/background-music/dark-mektig.mp3",
+    "intro": {
+      "portrait": "/api/brand-assets/intro_outro_wipes/intro.webm",
+      "landscape": "/api/brand-assets/intro_outro_wipes/intro.webm",
+      "duration": 3,
+      "offset": -0.88
+    },
+    "wipe": {
+      "portrait": "/api/brand-assets/intro_outro_wipes/wipes/wipe-portrait.webm",
+      "landscape": "/api/brand-assets/intro_outro_wipes/wipes/wipe-portrait.webm",
+      "duration": 1.6,
+      "offset": -0.76
+    },
+    "outro": {
+      "portrait": "/api/brand-assets/intro_outro_wipes/outro.webm",
+      "landscape": "/api/brand-assets/intro_outro_wipes/outro.webm",
+      "duration": 3,
+      "offset": -0.76
+    }
+  }
+}

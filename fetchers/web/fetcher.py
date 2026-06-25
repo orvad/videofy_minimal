@@ -49,6 +49,26 @@ def utc_now_iso() -> str:
     return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
+def to_utc_iso_z(value: str) -> str | None:
+    """Normalize an ISO datetime to strict UTC form ending in 'Z'.
+
+    Source pages often emit offset datetimes like '2026-06-25T08:17:00+02:00',
+    but the generation manifest schema requires a UTC 'Z' timestamp. Returns
+    None if the value cannot be parsed as a datetime.
+    """
+    raw = value.strip()
+    if not raw:
+        return None
+    candidate = f"{raw[:-1]}+00:00" if raw.endswith("Z") else raw
+    try:
+        parsed = datetime.fromisoformat(candidate)
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
 def sanitize_project_id(raw: str) -> str:
     candidate = re.sub(r"[^A-Za-z0-9._-]+", "-", raw).strip("-._")
     if not candidate:
@@ -672,7 +692,9 @@ def _pick_pubdate(
         for key in ("datePublished", "dateCreated", "dateModified"):
             value = article_json.get(key)
             if isinstance(value, str) and value.strip():
-                return value.strip()
+                normalized = to_utc_iso_z(value)
+                if normalized:
+                    return normalized
 
     for key in (
         "article:published_time",
@@ -684,7 +706,9 @@ def _pick_pubdate(
     ):
         value = parser.meta_first.get(key)
         if value:
-            return value.strip()
+            normalized = to_utc_iso_z(value)
+            if normalized:
+                return normalized
 
     time_candidates: list[str] = []
     if main_article:
@@ -692,7 +716,9 @@ def _pick_pubdate(
     time_candidates.extend(parser.global_times)
     for value in time_candidates:
         if "T" in value and any(char.isdigit() for char in value):
-            return value.strip()
+            normalized = to_utc_iso_z(value)
+            if normalized:
+                return normalized
 
     return utc_now_iso()
 

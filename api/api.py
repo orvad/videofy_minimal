@@ -11,6 +11,7 @@ from fastapi.responses import FileResponse
 from .config_resolver import ConfigResolverError
 from .pipeline import PipelineService
 from .project_store import ProjectStore, ProjectStoreError
+from .tts_service import TtsError
 from .schemas import GenerateRequest, GenerationResponse, ProcessRequest, UploadResponse
 
 logger = logging.getLogger(__name__)
@@ -128,6 +129,9 @@ def process_project(
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except ConfigResolverError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except TtsError as exc:
+        logger.error("[cms.process] TTS failed for project '%s': %s", project_id, exc)
+        raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
 
     return GenerationResponse(
         project_id=project_id,
